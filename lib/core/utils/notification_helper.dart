@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:flutter_timezone/flutter_timezone.dart';
 import '../../data/models/habit.dart';
 
 class NotificationService {
@@ -14,10 +13,19 @@ class NotificationService {
 
   void Function(String? payload)? onNotificationTap;
 
+  String _detectLocalTimezone() {
+    final offsetMs = DateTime.now().timeZoneOffset.inMilliseconds;
+    for (final entry in tz.timeZoneDatabase.locations.entries) {
+      if (entry.value.currentTimeZone.offset == offsetMs) {
+        return entry.key;
+      }
+    }
+    return 'UTC';
+  }
+
   Future<void> init() async {
     tz.initializeTimeZones();
-    final timeZoneName = (await FlutterTimezone.getLocalTimezone()).identifier;
-    tz.setLocalLocation(tz.getLocation(timeZoneName));
+    tz.setLocalLocation(tz.getLocation(_detectLocalTimezone()));
 
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');

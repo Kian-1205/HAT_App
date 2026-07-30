@@ -21,6 +21,29 @@ void main() async {
   runApp(const HatApp());
 }
 
+class _SmoothRoute extends PageRouteBuilder {
+  _SmoothRoute(Widget page)
+      : super(
+          pageBuilder: (_, _, _) => page,
+          transitionsBuilder: (_, animation, secondaryAnimation, child) {
+            return FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.8, end: 1).animate(
+                  CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutBack,
+                  ),
+                ),
+                child: child,
+              ),
+            );
+          },
+          transitionDuration: const Duration(milliseconds: 400),
+          reverseTransitionDuration: const Duration(milliseconds: 250),
+        );
+}
+
 class HatApp extends StatefulWidget {
   const HatApp({super.key});
 
@@ -66,13 +89,19 @@ class _HatAppState extends State<HatApp> {
             darkTheme: AppTheme.darkTheme(),
             themeMode: themeProvider.themeMode,
             home: const MainNavigation(),
-            routes: {
-              '/add-habit': (context) => const AddHabitScreen(),
-              '/edit-habit': (context) {
-                final habit =
-                    ModalRoute.of(context)!.settings.arguments as dynamic;
-                return EditHabitScreen(habit: habit);
-              },
+            onGenerateRoute: (settings) {
+              Widget page;
+              switch (settings.name) {
+                case '/add-habit':
+                  page = const AddHabitScreen();
+                case '/edit-habit':
+                  page = EditHabitScreen(
+                    habit: settings.arguments as dynamic,
+                  );
+                default:
+                  return null;
+              }
+              return _SmoothRoute(page);
             },
           );
         },

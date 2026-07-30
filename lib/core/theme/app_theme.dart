@@ -62,6 +62,18 @@ class AppTheme {
         foregroundColor: Colors.white,
         elevation: 2,
       ),
+      timePickerTheme: TimePickerThemeData(
+        dayPeriodColor: AppColors.accentGreen,
+        dayPeriodTextColor: AppColors.lightText,
+        hourMinuteColor: AppColors.accentGreen,
+        hourMinuteTextColor: Colors.white,
+        dialHandColor: AppColors.accentGreen,
+        dialBackgroundColor: AppColors.lightCard,
+        dialTextColor: AppColors.lightText,
+        entryModeIconColor: AppColors.lightText,
+        helpTextStyle: TextStyle(color: AppColors.lightTextSecondary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
     );
   }
 
@@ -122,6 +134,18 @@ class AppTheme {
         backgroundColor: AppColors.accentGreen,
         foregroundColor: Colors.white,
         elevation: 2,
+      ),
+      timePickerTheme: TimePickerThemeData(
+        dayPeriodColor: AppColors.accentGreen,
+        dayPeriodTextColor: AppColors.darkText,
+        hourMinuteColor: AppColors.accentGreen,
+        hourMinuteTextColor: Colors.white,
+        dialHandColor: AppColors.accentGreen,
+        dialBackgroundColor: AppColors.darkCard,
+        dialTextColor: AppColors.darkText,
+        entryModeIconColor: AppColors.darkText,
+        helpTextStyle: TextStyle(color: AppColors.darkTextSecondary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );
   }

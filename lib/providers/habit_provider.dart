@@ -10,7 +10,16 @@ class HabitProvider extends ChangeNotifier {
 
   HabitProvider(this._storage);
 
-  List<Habit> get habits => _storage.getActiveHabits();
+  List<Habit> get habits {
+    final list = _storage.getActiveHabits();
+    list.sort((a, b) {
+      if (a.reminderTime == null && b.reminderTime == null) return 0;
+      if (a.reminderTime == null) return 1;
+      if (b.reminderTime == null) return -1;
+      return a.reminderTime!.compareTo(b.reminderTime!);
+    });
+    return list;
+  }
   List<Habit> get allHabits => _storage.getAllHabits();
 
   Future<Habit> addHabit({

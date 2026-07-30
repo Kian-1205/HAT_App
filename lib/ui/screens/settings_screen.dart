@@ -341,7 +341,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       animation: _headerFooterAnimation,
                       builder: (context, _) {
                         return _TimedRippleText(
-                          data: 'Version 1.0.0',
+                          data: 'Version 1.2.0',
                           style: Theme.of(context).textTheme.bodyMedium,
                           fromColor: _oldBodyMediumColor,
                           toColor: Theme.of(context).textTheme.bodyMedium?.color,
